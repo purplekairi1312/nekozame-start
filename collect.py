@@ -28,7 +28,18 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 DATA = os.path.join(HERE, "data")      # the owner's own things: links, layout, passwords, pictures. Never part of this repository.
-CONF = os.path.join(DATA, "start.org")
+CONF, MD = "", False
+
+
+def find_conf():
+    """The links file: Org (start.org) or Markdown (start.md, start.txt), whichever is there."""
+    global CONF, MD
+    CONF = next((p for p in (os.path.join(DATA, n) for n in ("start.org", "start.md", "start.txt")) if os.path.exists(p)),
+                os.path.join(DATA, "start.md"))
+    MD = not CONF.endswith(".org")
+
+
+find_conf()
 OUT = os.path.join(HERE, "public")
 
 # what each kind of box holds, in the order the parts are written in start.org
@@ -171,11 +182,18 @@ def read_org(path):
     settings, groups, group = {}, [], None
     for line in open(path, encoding="utf-8"):
         line = line.rstrip()
-        m = re.match(r"#\+(\w+):\s*(.*)", line)
+        if MD:      # "# title", "key: value" before the first group, "## group"
+            m = re.match(r"#\s+(.*)", line)
+            if m:
+                settings["title"] = m.group(1).strip()
+                continue
+            m = re.match(r"(\w+):\s+(.*)", line) if group is None else None
+        else:
+            m = re.match(r"#\+(\w+):\s*(.*)", line)
         if m:
             settings[m.group(1).lower()] = m.group(2).strip()
             continue
-        m = re.match(r"\*+\s+(.*?)\s*((?::\w+)+:)?$", line)
+        m = re.match(r"##+\s+(.*?)\s*((?::\w+)+:)?$" if MD else r"\*+\s+(.*?)\s*((?::\w+)+:)?$", line)
         if m:
             tags = (m.group(2) or "").strip(":").split(":")
             kind = next((k for k in KINDS if k in tags), "bookmarks" if "nocheck" in tags else "services")
@@ -191,8 +209,9 @@ def read_org(path):
 def read_item(kind, parts):
     item = dict.fromkeys(KINDS[kind], "")
     if kind in ("services", "bookmarks"):
-        m = re.match(r"\[\[([^\]]+)\]\[([^\]]+)\]\]", parts[0])
-        item["url"], item["name"] = (m.group(1), m.group(2)) if m else (parts[0], parts[0])
+        m = re.match(r"\[\[([^\]]+)\]\[([^\]]+)\]\]", parts[0])      # Org: [[address][name]]
+        md = re.match(r"\[([^\]]+)\]\((.+)\)$", parts[0])               # Markdown: [name](address)
+        item["url"], item["name"] = (m.group(1), m.group(2)) if m else (md.group(2), md.group(1)) if md else (parts[0], parts[0])
         for p in parts[1:]:
             word = p.split(" ", 1)[0]
             if word in KINDS[kind] and word in ("check", "widget", "icon") and " " in p:
@@ -206,18 +225,21 @@ def read_item(kind, parts):
 
 
 def write_org(model):
-    out = ["#+title: %s" % model["settings"].get("title", "start")]
-    for k, v in sorted(model["settings"].items()):
-        if k != "title" and v:
-            out.append("#+%s: %s" % (k, v))
-    out += ["",
-            "# The start page is made from this file. Change it here or in the Links widget's settings on the page;",
-            "# the page rewrites this file when you save there. README.md explains the format.", ""]
+    note = ["The start page is made from this file. Change it here or in the Links widget's settings on the page;",
+            "the page rewrites this file when you save there. README.md explains the format."]
+    if MD:
+        out = ["# %s" % model["settings"].get("title", "start"), ""]
+        out += ["%s: %s" % (k, v) for k, v in sorted(model["settings"].items()) if k != "title" and v]
+        out += ["", "<!-- " + note[0], "     " + note[1] + " -->", ""]
+    else:
+        out = ["#+title: %s" % model["settings"].get("title", "start")]
+        out += ["#+%s: %s" % (k, v) for k, v in sorted(model["settings"].items()) if k != "title" and v]
+        out += [""] + ["# " + n for n in note] + [""]
     for g in model["groups"]:
-        out.append("* %s%s" % (g["name"], "" if g["kind"] == "services" else " :%s:" % g["kind"]))
+        out.append("%s %s%s" % ("##" if MD else "*", g["name"], "" if g["kind"] == "services" else " :%s:" % g["kind"]))
         for it in g["items"]:
             if g["kind"] in ("services", "bookmarks"):
-                parts = ["[[%s][%s]]" % (it["url"], it["name"])]
+                parts = ["[%s](%s)" % (it["name"], it["url"]) if MD else "[[%s][%s]]" % (it["url"], it["name"])]
                 if it.get("note"):
                     parts.append(it["note"])
                 for word in ("check", "widget", "icon"):
@@ -1269,9 +1291,11 @@ def first_run():
     """data/ for a new install: the example links and layout, and the pictures that come with the program.
     Only what is missing is put there; nothing of the owner's is ever replaced."""
     os.makedirs(DATA, exist_ok=True)
-    for name in ("start.org", "layout.json"):
-        if not os.path.exists(os.path.join(DATA, name)) and os.path.exists(os.path.join(HERE, "example", name)):
-            write_whole(os.path.join(DATA, name), open(os.path.join(HERE, "example", name), "rb").read())
+    if not os.path.exists(CONF):    # a new install gets the Markdown one
+        write_whole(os.path.join(DATA, "start.md"), open(os.path.join(HERE, "example", "start.md"), "rb").read())
+        find_conf()
+    if not os.path.exists(os.path.join(DATA, "layout.json")) and os.path.exists(os.path.join(HERE, "example", "layout.json")):
+        write_whole(os.path.join(DATA, "layout.json"), open(os.path.join(HERE, "example", "layout.json"), "rb").read())
     if not os.path.isdir(os.path.join(DATA, "backgrounds")):
         for place in PLACES:
             src = os.path.join(HERE, "backgrounds", place)

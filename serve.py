@@ -73,7 +73,7 @@ def keep():
     """The change into git, and on to where the repository lives (the next run.sh tries again if that fails)."""
     if not os.path.isdir(os.path.join(DATA, ".git")):
         return
-    git("add", "start.org", "layout.json")
+    git("add", "--", *[n for n in ("start.org", "start.md", "start.txt", "layout.json") if os.path.exists(os.path.join(DATA, n))])
     if git("diff", "--cached", "--quiet").returncode:
         git("commit", "-q", "-m", "Changed on the page")
         if git("push", "-q", "origin", "HEAD:main").returncode:
@@ -149,7 +149,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         try:
             self.answer(200, json.loads(r.stdout))
         except ValueError:
-            self.answer(500, {"error": "couldn't read start.org"})
+            self.answer(500, {"error": "couldn't read the links file"})
 
     def picture(self, url):
         """Add, remove or rename one picture; the page's copy follows at once."""

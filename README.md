@@ -63,7 +63,7 @@ Everything of yours is in `data/`, which is not part of this repository:
 
 | File | What it is |
 | --- | --- |
-| `data/start.org` | the links |
+| `data/start.md` | the links, in Markdown; `start.org` (Org) and `start.txt` work too |
 | `data/layout.json` | the widgets and the background settings |
 | `data/secrets.json` | passwords typed in the settings |
 | `data/photos/` | photos for the Photo widget |
@@ -80,17 +80,20 @@ To keep your files in git, make `data/` a repository of its own and give it an
 hour `run.sh` pulls and pushes, so a copy edited elsewhere stays the same.
 Passwords are left out.
 
-## start.org
+## Links file
 
-| Line | Meaning |
-| --- | --- |
-| `#+title: start` | the page's title |
-| `#+search: https://example.org/?q=%s` | the search engine |
-| `* name` | links, checked every minute |
-| `* name :bookmarks:` | links, not checked |
-| `* name :machines:` | items are `- name :: address :: note :: ssh host` |
+Markdown (`start.md`, `start.txt`) or Org (`start.org`). The page writes it back in the format it found.
 
-A link is `- [[address][name]] :: note`. A checked one can end with:
+| Markdown | Org | Meaning |
+| --- | --- | --- |
+| `# start` | `#+title: start` | the page's title |
+| `search: https://example.org/?q=%s` | `#+search: https://example.org/?q=%s` | the search engine |
+| `## name` | `* name` | links, checked every minute |
+| `## name :bookmarks:` | `* name :bookmarks:` | links, not checked |
+| `## name :machines:` | `* name :machines:` | items are `- name :: address :: note :: ssh host` |
+| `- [name](address) :: note` | `- [[address][name]] :: note` | a link |
+
+A checked link can end with:
 
 | Ending | Meaning |
 | --- | --- |
