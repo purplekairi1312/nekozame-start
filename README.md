@@ -14,7 +14,7 @@ server can serve.
 
 ## Features
 
-- Widgets on a 3x3 grid: Time, Greeting, Search, Links, Photo, Message, Notes, To-dos, Torrents, Minecraft server status, Tailscale, Weather, Quote, Contributions
+- Widgets on a 3x3 grid: Contributions, Greeting, Links, Message, Minecraft server status, Notes, Photo, Quote, Search, Tailscale, Time, To-dos, Torrents, Weather
 - Settings panel on the page, saved on the server
 - Favicons for links
 - Status checks for links
@@ -100,12 +100,12 @@ The server asks, never the browser, and keeps the answer until it is due again.
 
 | Widget | Asks | How often |
 | --- | --- | --- |
-| Torrents | your qBittorrent Web UI | every minute |
-| Minecraft server status | the Java servers you list, the way the game's server list does | every minute |
-| Tailscale | `tailscale status --json` on the server | every minute |
-| Weather | [Open-Meteo](https://open-meteo.com), with the place you typed | every 15 minutes |
-| Quote | Wikiquote, PoetryDB, ZenQuotes, a Bible verse, or your own lines | every hour or day |
 | Contributions | the service you choose, about the user name you typed | every hour |
+| Minecraft server status | the Java servers you list, the way the game's server list does | every minute |
+| Quote | Wikiquote, PoetryDB, ZenQuotes, a Bible verse, or your own lines | every hour or day |
+| Tailscale | `tailscale status --json` on the server | every minute |
+| Torrents | your qBittorrent Web UI | every minute |
+| Weather | [Open-Meteo](https://open-meteo.com), with the place you typed | every 15 minutes |
 
 Where only root may ask Tailscale (OpenBSD), let root's cron leave a copy:
 
