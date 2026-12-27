@@ -19,7 +19,7 @@ server can serve.
 - Clock and page: Time, Greeting, Search, Links
 - Personal: Photo, Message, Notes, To-dos, Quote
 - Server: Torrents, Minecraft server status, Tailscale
-- Online: Weather, Contributions (GitHub, GitLab, Codeberg, Forgejo, Gitea, local git repositories)
+- Online: Weather, Git contributions (GitHub, GitLab, Codeberg, Forgejo, Gitea, local repositories)
 
 ### Links
 
@@ -119,7 +119,7 @@ The server asks, never the browser, and keeps the answer until it is due again.
 | Tailscale | `tailscale status --json` on the server | every minute |
 | Weather | [Open-Meteo](https://open-meteo.com), with the place you typed | every 15 minutes |
 | Quote | Wikiquote, PoetryDB, ZenQuotes, a Bible verse, or your own lines | every hour or day |
-| Contributions | the service you choose, about the user name you typed | every hour |
+| Git contributions | the git service you choose, about the user name you typed | every hour |
 
 Where only root may ask Tailscale (OpenBSD), let root's cron leave a copy:
 

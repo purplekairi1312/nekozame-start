@@ -286,7 +286,7 @@
     }
   };
   W.contributions = {
-    name: 'Contributions', description: 'Activity on GitHub, GitLab, Codeberg, Forgejo, Gitea or your own git', size: 14,
+    name: 'Git contributions', description: 'Activity on GitHub, GitLab, Codeberg, Forgejo, Gitea or your own git', size: 14,
     fields: [['title', 'Title', 'text'], ['weeks', 'Weeks', 'range', 26, null, 4, 53, 1], ['months', 'Months', 'checkbox', true],
       ['count', 'Total', 'checkbox', true], ['list', 'Sources', 'checkbox', true]],
     draw: function (box, d, w) {
