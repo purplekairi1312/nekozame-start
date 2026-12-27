@@ -1,0 +1,35 @@
+{
+ "background": {
+  "blur": 0,
+  "luminosity": -0.3
+ },
+ "widgets": [
+  {
+   "id": "photo",
+   "key": "photo",
+   "position": "middleCentre",
+   "data": {
+    "beside": true,
+    "height": 430
+   }
+  },
+  {
+   "id": "time",
+   "key": "time",
+   "position": "middleCentre",
+   "data": {}
+  },
+  {
+   "id": "search",
+   "key": "search",
+   "position": "middleCentre",
+   "data": {}
+  },
+  {
+   "id": "links",
+   "key": "links",
+   "position": "middleCentre",
+   "data": {}
+  }
+ ]
+}

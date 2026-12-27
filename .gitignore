@@ -1,0 +1,10 @@
+data/
+public/
+__pycache__/
+.DS_Store
+history.json
+history.json.new
+widgets.json
+widgets.json.new
+tailscale.json
+tailscale.json.new

@@ -1,0 +1,12 @@
+#+title: start
+
+# The start page is made from this file. Change it here or in the Links widget's
+# settings on the page; the page rewrites this file when you save there.
+# README.md explains the format.
+
+* Links
+- [[https://www.wikipedia.org][Wikipedia]] :: encyclopedia
+- [[https://www.openstreetmap.org][OpenStreetMap]] :: maps
+- [[https://archive.org][Internet Archive]] :: library
+- [[https://www.gnu.org][GNU]] :: libre software
+- [[https://www.openbsd.org][OpenBSD]] :: operating system
