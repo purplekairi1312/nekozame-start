@@ -679,7 +679,7 @@
       var id = add.value + '-' + Date.now().toString(36);
       LAYOUT.widgets.push({ id: id, key: add.value, position: 'middleCentre', data: {} });
       open[id] = true; draw(); save(); panel();
-    } }, [el('option', { value: '', text: 'Add a new widget' })].concat(Object.keys(W).sort(function (a, b) { return W[a].name.localeCompare(W[b].name); }).map(function (k) { return el('option', { value: k, text: W[k].name }); })));
+    } }, [el('option', { value: '', text: 'Add a new widget' })].concat(Object.keys(W).map(function (k) { return el('option', { value: k, text: W[k].name }); })));
     plane = el('div', { 'class': 'plane' }, [
       el('h2', { text: 'Background' }),
       pictureSet('top/day', 'Day'), pictureSet('top/night', 'Night'),
