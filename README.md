@@ -25,7 +25,7 @@ server can serve.
 
 - Favicons
 - Status checks
-- qBittorrent speed and Minecraft players on their links
+- Live stats: qBittorrent speed, Minecraft players online
 - Search: links, addresses, the web
 
 ### Look
