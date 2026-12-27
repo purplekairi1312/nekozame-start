@@ -14,7 +14,7 @@ server can serve.
 
 ## Features
 
-- Widgets on a 3x3 grid: Time, Greeting, Search, Links, Photo, Message, Notes, To-dos, Torrents, Minecraft, Tailscale, Weather, Quote, Contributions
+- Widgets on a 3x3 grid: Time, Greeting, Search, Links, Photo, Message, Notes, To-dos, Torrents, Minecraft server status, Tailscale, Weather, Quote, Contributions
 - Settings panel on the page, saved on the server
 - Favicons for links
 - Status checks for links
@@ -101,7 +101,7 @@ The server asks, never the browser, and keeps the answer until it is due again.
 | Widget | Asks | How often |
 | --- | --- | --- |
 | Torrents | your qBittorrent Web UI | every minute |
-| Minecraft | the Java servers you list, the way the game's server list does | every minute |
+| Minecraft server status | the Java servers you list, the way the game's server list does | every minute |
 | Tailscale | `tailscale status --json` on the server | every minute |
 | Weather | [Open-Meteo](https://open-meteo.com), with the place you typed | every 15 minutes |
 | Quote | Wikiquote, PoetryDB, ZenQuotes, a Bible verse, or your own lines | every hour or day |

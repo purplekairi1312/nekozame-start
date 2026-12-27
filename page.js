@@ -211,7 +211,7 @@
     }
   };
   W.minecraft = {
-    name: 'Minecraft', description: 'Players on Minecraft servers', size: 16,
+    name: 'Minecraft server status', description: 'Players on Minecraft servers', size: 16,
     fields: [['names', 'Player names', 'checkbox', true], ['version', 'Version', 'checkbox']],
     draw: function (box, d, w) {
       var a = answer(w, box), list = el('div', { 'class': 'mc' });
