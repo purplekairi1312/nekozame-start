@@ -14,19 +14,18 @@ server can serve.
 
 ## Features
 
-- Widgets on a 3x3 grid over a background picture: Time, Greeting, Search, Links, Photo, Message, Notes, To-dos, Torrents, Minecraft, Tailscale, Weather, Quote, Contributions
-- Settings panel on the page (the button in the top left corner, or `S`); changes show at once and are saved on the server
-- Links get the site's own icon, fetched by the server once a week
-- A link can be checked every minute; it turns yellow when it stops answering
-- Links to qBittorrent and to Minecraft servers show the speed and the players
-- Search finds a link as you type, opens a typed address, or searches the web
-- Torrents: download and upload speed and the active torrents of a qBittorrent Web UI
-- Contributions: GitHub, GitLab, Codeberg, any Forgejo or Gitea, and git repositories in a folder, here or on another machine over ssh; several sources add up
-- Background pictures by day and by night, and photos shown as a print beside the clock
-- `W` hides the widgets, `F` is fullscreen
-- With JavaScript off: the links as a plain list, reloaded every two minutes
-- Updates itself once a day
-- A power cut leaves the old page or the new one, never half of one
+- Widgets on a 3x3 grid: Time, Greeting, Search, Links, Photo, Message, Notes, To-dos, Torrents, Minecraft, Tailscale, Weather, Quote, Contributions
+- Settings panel on the page, saved on the server
+- Favicons for links
+- Status checks for links
+- qBittorrent speed and Minecraft players on their links
+- Search: links, addresses, the web
+- Contributions graph: GitHub, GitLab, Codeberg, Forgejo, Gitea, local git repositories
+- Day and night backgrounds
+- Photo beside the clock
+- Keyboard: `S` settings, `W` hide widgets, `F` fullscreen
+- Works without JavaScript
+- Automatic updates
 
 ## Install
 
@@ -67,9 +66,8 @@ Passwords are left out.
 
 ## Updates
 
-Once a day `run.sh` pulls this repository. It only moves forward, does nothing
-when a file here was changed by hand, and puts the old version back when the new
-one doesn't start.
+Once a day `run.sh` pulls this repository. Local changes stop it. A version that
+doesn't start is rolled back.
 
 ## start.org
 
