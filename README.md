@@ -15,14 +15,13 @@ server can serve.
 ## Features
 
 - Widgets on a 3x3 grid: Contributions, Greeting, Links, Message, Minecraft server status, Notes, Photo, Quote, Search, Tailscale, Time, To-dos, Torrents, Weather
-- Settings panel on the page, saved on the server
-- Favicons for links
-- Status checks for links
+- Day and night backgrounds
+- Photo beside the clock
+- Links with favicons and status checks
 - qBittorrent speed and Minecraft players on their links
 - Search: links, addresses, the web
 - Contributions graph: GitHub, GitLab, Codeberg, Forgejo, Gitea, local git repositories
-- Day and night backgrounds
-- Photo beside the clock
+- Settings panel on the page, saved on the server
 - Keyboard: `S` settings, `W` hide widgets, `F` fullscreen
 - Works without JavaScript
 - Automatic updates
@@ -41,7 +40,7 @@ running. It answers the machine itself and a Tailscale network. To let another
 network change the page, write it in `data/networks`, one a line, for example
 `192.168.1.0/24`. Everyone it answers can change the page.
 
-## Your files
+## Files
 
 Everything of yours is in `data/`, which is not part of this repository:
 
@@ -63,11 +62,6 @@ To keep your files in git, make `data/` a repository of its own and give it an
 `origin`. What is saved on the page is then committed, and every quarter of an
 hour `run.sh` pulls and pushes, so a copy edited elsewhere stays the same.
 Passwords are left out.
-
-## Updates
-
-Once a day `run.sh` pulls this repository. Local changes stop it. A version that
-doesn't start is rolled back.
 
 ## start.org
 
@@ -94,7 +88,7 @@ A link is `- [[address][name]] :: note`. A checked one can end with:
 `machine:` needs ssh without a password from the server to that machine, and
 Python 3 there.
 
-## Widgets that ask other places
+## External services
 
 The server asks, never the browser, and keeps the answer until it is due again.
 
@@ -112,6 +106,11 @@ Where only root may ask Tailscale (OpenBSD), let root's cron leave a copy:
 ```
 * * * * * /usr/local/bin/tailscale status --json > /var/www/sites/start/tailscale.json.new && mv /var/www/sites/start/tailscale.json.new /var/www/sites/start/tailscale.json
 ```
+
+## Updates
+
+Once a day `run.sh` pulls this repository. Local changes stop it. A version that
+doesn't start is rolled back.
 
 ## License
 
